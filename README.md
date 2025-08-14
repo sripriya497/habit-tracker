@@ -1,144 +1,110 @@
-# Task Heatmap Journal 📅
+# Habit Tracker – Goal‑Based Grid (GitHub/LeetCode‑style)
 
-A beautiful, intuitive journaling app that helps you track various tasks and habits using a visual heatmap interface, similar to GitHub's contribution graph. Perfect for building consistency and visualizing your progress over time.
+A clean, modern habit tracker with a compact grid that looks like GitHub/LeetCode status graphs. Rows are days (1–31), columns are months (Jan–Dec). Click a square to record progress for a habit using meaningful color levels (e.g., 0 pages → Red, 5 pages → Orange, 10+ pages → Green).
 
 ## ✨ Features
 
-- **📊 Visual Heatmap**: Annual calendar grid that fills up with colors as you track your progress
-- **🎨 Color Coding**: Customize colors for each task to create your personalized tracking system
-- **📈 Progress Levels**: Track intensity from 0-4 levels for each day
-- **💾 Local Storage**: Your data is saved locally in your browser
-- **📱 Responsive Design**: Works beautifully on desktop, tablet, and mobile
-- **🎯 Multiple Tasks**: Track unlimited tasks simultaneously
-- **🔧 Task Management**: Add, edit, and delete tasks as needed
-- **🎨 Color Customization**: Choose from preset colors or pick custom colors
-- **📅 Year Navigation**: View different years to see your long-term progress
-- **💡 Intuitive Interface**: Clean, modern UI that's easy to use
+- **31×12 Grid**: Days as rows (1–31) × Months as columns (Jan–Dec) for the current year
+- **Multiple Habits**: Create, select, and delete habits; each habit keeps its own progress
+- **Goal‑Based Levels**: Configure 3 progress levels per habit with custom labels and colors
+  - Example: 0 pages (red) → 5 pages (orange) → 10+ pages (green)
+- **Fast Input**: Pick a level on the left, then click any cell to mark that day
+- **Today Highlight**: The current date is clearly outlined
+- **Persistence**: Automatic save to localStorage (with redundant backups)
+- **Backup/Restore**: Export all data to JSON and import it later or on another device
+- **Responsive UI**: Polished Tailwind styling; keyboard/mouse friendly
+
+## 🧰 Tech Stack
+
+- React + Vite
+- Tailwind CSS
+- date‑fns
+- Lucide React icons
+- LocalStorage API (client‑side persistence)
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- Node.js (v14 or higher)
-- npm or yarn
+Prerequisites:
+- Node.js 18+ and npm
 
-### Installation
-
-1. Clone the repository:
+Install & run (from the project folder):
 ```bash
-git clone <your-repo-url>
-cd task-heatmap-journal
-```
-
-2. Install dependencies:
-```bash
+cd habit-tracker
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
+The dev server prints a Local URL (typically `http://localhost:5173` or `517x`).
 
-4. Open your browser and navigate to `http://localhost:5173`
+If you see “Missing script: dev”, ensure you’re in the repository root (`habit-tracker/`).
 
 ## 🎯 How to Use
 
-### 1. Create Your First Task
-- Click the "Add Task" button in the header
-- Enter a task name (e.g., "Exercise", "Read", "Meditate")
-- Choose a color for your task
-- Click "Add Task"
+1) **Add a Habit**
+- Click "Add Habit" and enter:
+  - Name (required)
+  - Optional goal description
+  - Three progress levels (label + color); defaults provided
 
-### 2. Track Your Progress
-- Select the task you want to track from the task buttons
-- Click on any day in the calendar to increase the progress level (0-4)
-- The square will fill with your chosen color based on the intensity
-- Click multiple times to cycle through levels (0 → 1 → 2 → 3 → 4 → 0)
+2) **Select a Habit**
+- Click a habit card in “Your Habits” to focus its grid
 
-### 3. Customize Colors
-- Click the "Colors" button in the header
-- Select a task to customize
-- Choose from the preset color palette or use a custom color
-- See a live preview of how the colors will look
+3) **Record Progress**
+- Choose a progress level from the left panel
+- Click any date cell to mark that day for the selected habit
+- Hover shows the date and (if set) the progress label
 
-### 4. Manage Tasks
-- Edit task names by clicking the edit icon
-- Delete tasks you no longer need
-- All your progress data is preserved
+4) **Manage Habits**
+- Delete a habit from its card; related progress is cleaned up automatically
 
-### 5. Navigate Years
-- Use the year navigation buttons to view different years
-- Your data persists across all years
+5) **Backup / Restore**
+- Use the header buttons:
+  - "Backup" downloads a JSON file of habits + progress
+  - "Restore" lets you import a previously exported JSON file
 
-## 🎨 Color System
+## 💾 Data Persistence
 
-The app uses a 5-level intensity system:
-- **Level 0**: Empty/transparent (no activity)
-- **Level 1**: 25% opacity of your chosen color
-- **Level 2**: 50% opacity 
-- **Level 3**: 75% opacity
-- **Level 4**: 100% opacity (full intensity)
+Data is saved in your browser’s localStorage and automatically restored on reload. Primary keys used:
+- `habit-tasks`: Array of habits
+- `habit-task-data`: Object keyed by `YYYY-MM-DD` or `YYYY-M-D` combinations used internally (`year-month-day`), each holding `{ [taskId]: level }`
+- Redundant backups: `tasks-backup`, `progress-backup` (and a few rotating timestamped backups for safety)
 
-## 💾 Data Storage
+Example of progress storage (conceptual):
+```json
+{
+  "2025-1-10": { "<taskIdA>": 2 },
+  "2025-1-11": { "<taskIdA>": 1, "<taskIdB>": 2 }
+}
+```
 
-All your data is stored locally in your browser using localStorage. This means:
-- ✅ Your data stays private and secure
-- ✅ No internet connection required
-- ✅ Fast performance
-- ⚠️ Data is tied to your browser (won't sync across devices)
-- ⚠️ Clearing browser data will remove your progress
+Notes:
+- Data is per‑browser and per‑device; to move devices, use Backup/Restore
+- Private/Incognito windows may clear storage on close
 
-## 🛠️ Built With
+## 🐞 Troubleshooting
 
-- **React 19** - Frontend library
-- **Vite** - Build tool and development server
-- **Tailwind CSS** - Utility-first CSS framework
-- **date-fns** - Date manipulation library
-- **Lucide React** - Beautiful icons
-- **LocalStorage API** - Data persistence
+- "No squares" or layout issues: ensure Tailwind is building (`npm run dev`) and the app is at the correct URL
+- Changes not persisting: verify you’re not in Private/Incognito mode and that storage isn’t blocked by extensions/privacy settings
+- Wrong folder: always run commands from `task-heatmap-journal/`
 
-## 📱 Browser Support
+## 📦 Scripts
 
-Works on all modern browsers including:
-- Chrome/Chromium
-- Firefox
-- Safari
-- Edge
+```bash
+npm run dev     # Start Vite dev server
+npm run build   # Production build (dist/)
+npm run preview # Preview production build
+```
 
-## 🎨 Use Cases
+## ☁️ Deploy
 
-Perfect for tracking:
-- 🏃‍♀️ **Exercise & Fitness**: Workout intensity, steps, gym visits
-- 📚 **Learning**: Study sessions, reading time, practice hours
-- 🧘‍♀️ **Wellness**: Meditation, mood tracking, sleep quality
-- 💼 **Work**: Productivity levels, focus time, project progress
-- 🎨 **Hobbies**: Creative work, skill practice, hobby time
-- 💧 **Health**: Water intake, medication, symptoms
-- 🌱 **Habits**: Any habit you want to build or track
+- **Vercel/Netlify**: Framework preset “Vite”
+  - Build command: `npm run build`
+  - Publish directory: `dist`
+- **Static hosting**: Any static host can serve the `dist/` output after `npm run build`
 
-## 🔮 Future Ideas
+## 📜 License
 
-- Export data to CSV/JSON
-- Dark mode
-- Statistics and insights
-- Goal setting and streaks
-- Data backup/sync options
-- Mobile app version
-- Habit templates
-- Progress notifications
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- Report bugs
-- Suggest new features
-- Submit pull requests
-- Improve documentation
+MIT — use it however you like. Contributions welcome!
 
 ---
 
-**Start tracking your progress today and watch your consistency grow! 🌟**
+Start tracking your habits with a compact, meaningful grid — and watch your consistency grow. 🌱📈
